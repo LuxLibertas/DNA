@@ -39,6 +39,6 @@ describe("vercel.json", () => {
 
 describe("package.json", () => {
   it("pins the Node major, so a redeploy cannot change it (an open range lets Vercel pick)", () => {
-    expect(pkg.engines.node).toBe("24.x");
+    expect(pkg.engines.node).toBe("26.x");
   });
 });

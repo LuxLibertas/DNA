@@ -19,7 +19,7 @@ states exactly what is (and is not) faithful to the source papers.
 
 ## Quick start
 
-Prerequisites: Node 24 (pinned in `package.json`, so Vercel builds on the same major and a redeploy
+Prerequisites: Node 26 (pinned in `package.json`, so Vercel builds on the same major and a redeploy
 cannot change it). Rust + `wasm-pack` are only needed if you change the
 cipher (the built WASM is committed — see [Design decisions](#design-decisions)).
 
