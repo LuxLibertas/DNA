@@ -185,24 +185,17 @@ header (compute the script hashes from your build, or reuse the ones in `out/ind
 
 ### Audit results
 
-Last run 2026-11-05, after upgrading to Next 16.4.5:
+Last run 2026-12-27, after upgrading to Next 16.5.3 and Node 26:
 
-* `npm audit --omit=dev` (what the build ships from) — **0 vulnerabilities**.
-* `npm audit` (all dependencies, incl. dev) — **8 moderate, all one accepted issue**:
-  [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249), a denial of service in
-  `minimatch`, reported once for it and once for each `typescript-eslint` / `eslint-config-next`
-  package that depends on it. It is dev-only, used by the linter on this repo's own files, and
-  `typescript-eslint`'s latest release (8.72.1) still requires the affected `minimatch` 10. Do not
-  run `npm audit fix --force`: it downgrades `eslint-config-next` to 15.5.29. Revisit when
-  `typescript-eslint` moves to `minimatch` 11.
-* `cargo audit` (RustSec, 47 crates in `Cargo.lock`) — **no advisories**. The code that ships in the
+* `npm audit` (all dependencies, incl. dev) — **0 vulnerabilities**. The `minimatch` issue accepted
+  in November is fixed: `typescript-eslint` 8.77.0 uses a patched `minimatch` 11.
+* `cargo audit` (RustSec, 49 crates in `Cargo.lock`) — **no advisories**. The code that ships in the
   WASM depends only on `wasm-bindgen` and its macro crates; `proptest` (and its `rand`/`tempfile`
   tree) is a dev-dependency.
-* `npm ls`: no invalid/missing peers. Two "extraneous" entries (`@emnapi/runtime`,
-  `@img/sharp-wasm32`) are optional `sharp` binaries pulled in by Next; the app never uses image
-  optimisation.
-* Known-behind-latest on purpose: TypeScript 7 and ESLint 10 (see Design decisions). npm now marks
-  ESLint 9 as no longer supported, so this needs revisiting.
+* `npm ls`: no invalid, missing or extraneous packages after `npm ci`.
+* Known-behind-latest on purpose: TypeScript 7 and ESLint 10 (see Design decisions). npm marks
+  ESLint 9 as no longer supported, so it will not get fixes for future advisories. Revisit when
+  `eslint-plugin-react`, `eslint-plugin-import` and `eslint-plugin-jsx-a11y` accept ESLint 10.
 
 Nothing runs these automatically, and the site redeploys on every push to `main`. Re-run with
 `npm audit` and `cd dna-cipher && cargo audit` before each release.
